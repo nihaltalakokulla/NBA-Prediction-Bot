@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --chart-surface: #11151d;
+  --series-home: #3987e5;
+  --series-away: #d95926;
+  --series-aqua: #199e70;
+  --ink-primary: #f4f6fa;
+  --ink-secondary: #c7ceda;
+  --ink-muted: #9aa4b5;
+  --gridline: #232a36;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #07090e;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #07090e;
+  color: var(--ink-primary);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(800px 460px at 82% -8%, rgba(255, 107, 53, 0.11), transparent 70%),
+    radial-gradient(900px 620px at -8% 8%, rgba(57, 135, 229, 0.1), transparent 65%),
+    #07090e;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
+}
+
+::selection {
+  background: rgba(255, 107, 53, 0.35);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0d13;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252e3d;
+  border: 2px solid #0a0d13;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #364155;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-white/[0.07] bg-ink-800/90 shadow-card;
+  }
+
+  .panel-hover {
+    @apply transition duration-200 hover:border-white/[0.13] hover:bg-ink-750/90;
+  }
+
+  .kicker {
+    @apply text-[10px] font-semibold uppercase tracking-[0.19em] text-fog-500;
+  }
+
+  .display-title {
+    @apply font-display font-semibold uppercase leading-none tracking-[0.01em];
+  }
+
+  .stat-value {
+    @apply text-[30px] font-semibold leading-none tracking-[-0.03em] text-fog-100;
+  }
+
+  .btn-primary {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-sm font-semibold text-ink-950 transition duration-200 hover:bg-accent-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-900 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-4 text-sm font-medium text-fog-200 transition hover:border-white/20 hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60;
+  }
+
+  .input {
+    @apply h-10 w-full rounded-lg border border-white/10 bg-ink-900/80 px-3 text-sm text-fog-100 outline-none transition placeholder:text-fog-600 focus:border-accent/50 focus:ring-2 focus:ring-accent/15;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-fog-300;
+  }
+
+  .table-head {
+    @apply border-b border-white/[0.06] text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-fog-500;
+  }
+
+  .table-row {
+    @apply border-b border-white/[0.05] transition-colors last:border-0 hover:bg-white/[0.025];
+  }
+
+  .link-underline {
+    @apply underline decoration-white/20 underline-offset-4 transition hover:decoration-accent/70;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #151b25 0%, #1d2532 45%, #151b25 100%);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.recharts-wrapper,
+.recharts-surface {
+  outline: none;
+}
+
+.recharts-cartesian-axis-tick-value {
+  font-family: Inter, system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

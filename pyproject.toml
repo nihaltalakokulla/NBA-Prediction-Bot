@@ -1,0 +1,36 @@
+[project]
+name = "courtside-nba"
+version = "1.0.0"
+description = "NBA matchup prediction and analytics platform"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.32,<1",
+  "sqlalchemy>=2.0,<3",
+  "pydantic>=2.9,<3",
+  "pandas>=2.2,<3",
+  "numpy>=1.26,<3",
+  "scikit-learn>=1.5,<2",
+  "joblib>=1.4,<2",
+  "requests>=2.32,<3",
+  "beautifulsoup4>=4.12,<5",
+  "lxml>=5.3,<7",
+  "xgboost>=2.1,<4",
+  "lightgbm>=4.5,<5",
+  "httpx>=0.27,<1",
+  "pytest>=8.3,<9",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8,<1", "pytest-cov>=6,<8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

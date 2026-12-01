@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Data & model artifacts (regenerate via pipeline)
+data/raw/
+data/processed/
+models/artifacts/
+*.db
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Misc
+.scratch/
+.env
+.DS_Store
+Thumbs.db
+*.log
