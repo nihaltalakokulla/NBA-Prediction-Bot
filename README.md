@@ -260,3 +260,26 @@ This project is for sports analytics, education, and entertainment. It does not
 accept money, offer odds, or execute wagers. If you use its output, treat the
 probability as one uncertain estimate among many and do not present it as a
 guarantee.
+
+
+
+
+
+##HOW TO RUN
+
+
+git clone https://github.com/nihaltalakokulla/NBA-Prediction-Bot.git
+cd NBA-Prediction-Bot
+uv sync
+
+cd frontend
+npm ci
+npm run build
+cd ..
+
+uv run python collect_data.py
+uv run python clean_data.py
+uv run python feature_engineering.py
+uv run python train_model.py
+
+uv run python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
